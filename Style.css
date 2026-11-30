@@ -1,1 +1,114 @@
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+header {
+  background: #071b18;
+  padding: 25px 18px;
+  text-align: center;
+  border-bottom: 2px solid #c9a84c;
+}
+
+header h1 {
+  color: #e5c76b;
+  font-size: 25px;
+}
+
+header p {
+  color: #b8c9c1;
+}
+
+main {
+  width: 92%;
+  max-width: 700px;
+  margin: 25px auto;
+}
+
+.welcome {
+  background: #15352e;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  color: #e5c76b;
+}
+
+.dashboard h2,
+.creator h2 {
+  margin-bottom: 15px;
+  color: #e5c76b;
+}
+
+.feature {
+  background: #1c293a;
+  border: 1px solid #344357;
+  padding: 17px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.feature h3 {
+  color: #65d6a4;
+  margin-bottom: 5px;
+}
+
+.feature p {
+  color: #c4cbd5;
+  font-size: 14px;
+}
+
+.creator {
+  background: #15352e;
+  padding: 22px;
+  margin-top: 25px;
+  border-radius: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #60766d;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #c9a84c;
+  color: #101827;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#message {
+  margin-top: 15px;
+  color: #b8c9c1;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #9eabb8;
+  font-size: 13px;
+}
