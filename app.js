@@ -1,4 +1,3 @@
-
 const createBtn = document.getElementById("createBtn");
 const topicInput = document.getElementById("topic");
 const message = document.getElementById("message");
@@ -213,7 +212,8 @@ topicInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") createBtn.click();
 });
 
-// Quran verse lookup using AlQuran Cloud API
+// QURAN LOOKUP
+
 const quranBtn = document.getElementById("quranBtn");
 const quranResult = document.getElementById("quranResult");
 
@@ -248,7 +248,8 @@ quranBtn.addEventListener("click", async function () {
     quranResult.replaceChildren();
 
     const heading = document.createElement("h3");
-    heading.textContent = `Surah ${arabic.surah.number}: ${arabic.surah.englishName} — Verse ${arabic.numberInSurah}`;
+    heading.textContent =
+      `Surah ${arabic.surah.number}: ${arabic.surah.englishName} — Verse ${arabic.numberInSurah}`;
 
     const arabicText = document.createElement("p");
     arabicText.lang = "ar";
@@ -260,51 +261,221 @@ quranBtn.addEventListener("click", async function () {
     english.textContent = translation.text;
 
     const source = document.createElement("p");
-    source.textContent = "Source: AlQuran Cloud API — English translation by Muhammad Asad. Check the translation edition before quoting.";
+    source.textContent =
+      "Source: AlQuran Cloud API — English translation by Muhammad Asad. Check the translation edition before quoting.";
 
     quranResult.append(heading, arabicText, english, source);
   } catch (error) {
-    quranResult.textContent = "Could not retrieve this verse. Check your connection and reference, then try again.";
+    quranResult.textContent =
+      "Could not retrieve this verse. Check your connection and reference, then try again.";
   }
 });
 
-// Hadith reference lookup using Sunnah.com API
-// This demo uses the public website's reference page rather than claiming an API lookup.
+// HADITH LOOKUP
+
 const hadithBtn = document.getElementById("hadithBtn");
 const hadithResult = document.getElementById("hadithResult");
+const hadithStatus = document.getElementById("hadithStatus");
 
-hadithBtn.addEventListener("click", function () {
-  const collection = document.getElementById("hadithCollection").value;
-  const number = Number(document.getElementById("hadithNumber").value);
+const hadithCollections = {
+  "eng-bukhari": {
+    name: "Sahih al-Bukhari",
+    arabic: "ara-bukhari",
+    sunnah: "bukhari"
+  },
+  "eng-muslim": {
+    name: "Sahih Muslim",
+    arabic: "ara-muslim",
+    sunnah: "muslim"
+  },
+  "eng-abudawud": {
+    name: "Sunan Abi Dawud",
+    arabic: "ara-abudawud",
+    sunnah: "abudawud"
+  },
+  "eng-tirmidhi": {
+    name: "Jami at-Tirmidhi",
+    arabic: "ara-tirmidhi",
+    sunnah: "tirmidhi"
+  },
+  "eng-nasai": {
+    name: "Sunan an-Nasa'i",
+    arabic: "ara-nasai",
+    sunnah: "nasai"
+  },
+  "eng-ibnmajah": {
+    name: "Sunan Ibn Majah",
+    arabic: "ara-ibnmajah",
+    sunnah: "ibnmajah"
+  }
+};
 
-  if (!Number.isInteger(number) || number < 1) {
-    hadithResult.textContent = "Enter a valid Hadith number.";
+async function fetchHadithRecord(edition, number) {
+  const base =
+    "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
+
+  const urls = [
+    `${base}${edition}/${number}.json`,
+    `${base}${edition}/${number}.min.json`
+  ];
+
+  let lastError;
+
+  for (const url of urls) {
+    try {
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error("Hadith record not found.");
+      }
+
+      const data = await response.json();
+
+      if (!data.hadiths || !data.hadiths.length) {
+        throw new Error("No Hadith record was returned.");
+      }
+
+      return data;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+
+  throw lastError || new Error("Unable to retrieve Hadith.");
+}
+
+function addHadithText(container, headingText, content, className) {
+  if (!content) return;
+
+  const card = document.createElement("article");
+  card.className = "hadith-card";
+
+  const heading = document.createElement("h4");
+  heading.textContent = headingText;
+
+  const paragraph = document.createElement("p");
+  paragraph.className = className;
+  paragraph.textContent = content;
+
+  card.append(heading, paragraph);
+  container.appendChild(card);
+}
+
+hadithBtn.addEventListener("click", async function () {
+  const collectionKey =
+    document.getElementById("hadithCollection").value;
+
+  const number =
+    Number(document.getElementById("hadithNumber").value);
+
+  const collection = hadithCollections[collectionKey];
+
+  hadithResult.replaceChildren();
+  hadithStatus.textContent = "";
+
+  if (!collection || !Number.isInteger(number) || number < 1) {
+    hadithStatus.textContent = "Enter a valid Hadith number.";
     return;
   }
 
-  const collectionNames = {
-    "eng-bukhari": "Sahih al-Bukhari",
-    "eng-muslim": "Sahih Muslim",
-    "eng-abudawud": "Sunan Abi Dawud",
-    "eng-tirmidhi": "Jami at-Tirmidhi",
-    "eng-nasai": "Sunan an-Nasa'i",
-    "eng-ibnmajah": "Sunan Ibn Majah"
-  };
+  hadithBtn.disabled = true;
+  hadithBtn.textContent = "Retrieving Hadith...";
+  hadithStatus.textContent = "Connecting to the Hadith database...";
 
-  hadithResult.replaceChildren();
+  try {
+    const englishData = await fetchHadithRecord(collectionKey, number);
+    const englishHadith = englishData.hadiths[0];
 
-  const info = document.createElement("p");
-  info.textContent = `Selected collection: ${collectionNames[collection]}. Requested reference: ${number}.`;
+    let arabicHadith = null;
 
-  const link = document.createElement("a");
-  link.href = `https://sunnah.com/${collection}:${number}`;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "Open this reference on Sunnah.com";
+    try {
+      const arabicData =
+        await fetchHadithRecord(collection.arabic, number);
 
-  const warning = document.createElement("p");
-  warning.className = "accuracy-note";
-  warning.textContent = "This opens an external reference page. Check that the exact narration appears and review its grading and edition. This tool does not independently authenticate the Hadith.";
+      arabicHadith = arabicData.hadiths[0];
+    } catch (arabicError) {
+      // English result can still be displayed if Arabic is unavailable.
+    }
 
-  hadithResult.append(info, link, warning);
+    hadithResult.replaceChildren();
+
+    const title = document.createElement("h3");
+    title.className = "result-title";
+    title.textContent =
+      `${collection.name} — Hadith ${englishHadith.hadithnumber}`;
+
+    hadithResult.appendChild(title);
+
+    if (arabicHadith && arabicHadith.text) {
+      addHadithText(
+        hadithResult,
+        "النص العربي — Arabic",
+        arabicHadith.text,
+        "hadith-arabic"
+      );
+    }
+
+    addHadithText(
+      hadithResult,
+      "English Translation",
+      englishHadith.text,
+      "hadith-english"
+    );
+
+    const meta = document.createElement("p");
+    meta.className = "hadith-meta";
+    meta.textContent =
+      `Collection: ${collection.name} | Hadith number: ${englishHadith.hadithnumber}`;
+
+    hadithResult.appendChild(meta);
+
+    const grades = englishHadith.grades || [];
+
+    const gradeCard = document.createElement("article");
+    gradeCard.className = "hadith-card";
+
+    const gradeTitle = document.createElement("h4");
+    gradeTitle.textContent = "Grading information";
+
+    const gradeText = document.createElement("p");
+
+    if (grades.length) {
+      gradeText.textContent = grades.map(item => {
+        const grade = item.grade || "Grade not specified";
+        const scholar = item.name || item.graded_by || "Scholar not specified";
+        return `${grade} — ${scholar}`;
+      }).join("; ");
+    } else {
+      gradeText.textContent =
+        "No grade supplied for this record by the dataset.";
+    }
+
+    gradeCard.append(gradeTitle, gradeText);
+    hadithResult.appendChild(gradeCard);
+
+    const source = document.createElement("p");
+    source.className = "hadith-meta";
+    source.textContent =
+      "Data source: fawazahmed0 Hadith API. This is a retrieved record, not an independent authenticity verdict.";
+
+    hadithResult.appendChild(source);
+
+    const link = document.createElement("a");
+    link.className = "hadith-link";
+    link.href =
+      `https://sunnah.com/${collection.sunnah}:${number}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Check this reference on Sunnah.com ↗";
+
+    hadithResult.appendChild(link);
+
+    hadithStatus.textContent = "Hadith record retrieved successfully.";
+  } catch (error) {
+    hadithStatus.textContent =
+      "Could not retrieve this Hadith. Check your internet connection and number, then try again.";
+  } finally {
+    hadithBtn.disabled = false;
+    hadithBtn.textContent = "Retrieve Hadith";
+  }
 });
