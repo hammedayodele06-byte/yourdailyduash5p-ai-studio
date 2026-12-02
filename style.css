@@ -8,7 +8,7 @@
 body {
   font-family: Arial, sans-serif;
   background: #101827;
-  color: #ffffff;
+  color: white;
   line-height: 1.7;
 }
 
@@ -34,49 +34,9 @@ main {
   margin: 25px auto;
 }
 
-.welcome {
-  background: linear-gradient(135deg, #15352e, #1c293a);
-  padding: 25px;
-  border-radius: 14px;
-  margin-bottom: 25px;
-  border: 1px solid #344357;
-}
-
-.welcome h2 {
-  color: #e5c76b;
-  margin-bottom: 8px;
-}
-
-.dashboard h2,
-.creator h2 {
-  margin-bottom: 15px;
-  color: #e5c76b;
-}
-
-.feature {
-  background: #1c293a;
-  border: 1px solid #344357;
-  padding: 18px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  transition: transform 0.2s;
-}
-
-.feature:hover {
-  transform: translateY(-2px);
-}
-
-.feature h3 {
-  color: #65d6a4;
-  margin-bottom: 5px;
-}
-
-.feature p {
-  color: #c4cbd5;
-  font-size: 14px;
-}
-
-.creator {
+.welcome,
+.creator,
+.checker {
   background: #15352e;
   border: 1px solid #344357;
   padding: 22px;
@@ -84,32 +44,65 @@ main {
   border-radius: 14px;
 }
 
-label {
-  display: block;
-  margin-bottom: 8px;
+.welcome {
+  margin-top: 0;
 }
 
-input {
+.welcome h2,
+.dashboard h2,
+.creator h2,
+.checker h2 {
+  color: #e5c76b;
+  margin-bottom: 12px;
+}
+
+.feature,
+.script-part {
+  background: #1c293a;
+  border: 1px solid #344357;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.feature h3,
+.script-part h4 {
+  color: #65d6a4;
+}
+
+.feature p {
+  color: #c4cbd5;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+}
+
+input,
+select {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
   border-radius: 8px;
   border: 1px solid #60766d;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   font-size: 16px;
-  background: #ffffff;
+  background: white;
   color: #101827;
 }
 
 button {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
   background: #c9a84c;
   color: #101827;
   border: none;
   border-radius: 8px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
+  margin: 5px 0;
 }
 
 button:hover {
@@ -117,7 +110,8 @@ button:hover {
 }
 
 button:focus,
-input:focus {
+input:focus,
+select:focus {
   outline: 2px solid #65d6a4;
   outline-offset: 3px;
 }
@@ -125,14 +119,15 @@ input:focus {
 #message {
   margin-top: 15px;
   color: #b8c9c1;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
 }
 
-#scriptOutput {
-  margin-top: 20px;
+#scriptOutput,
+#quranResult,
+#hadithResult {
+  margin-top: 18px;
   display: grid;
   gap: 12px;
+  overflow-wrap: anywhere;
 }
 
 #scriptOutput[hidden] {
@@ -142,26 +137,19 @@ input:focus {
 .result-title {
   color: #e5c76b;
   font-size: 21px;
-  overflow-wrap: anywhere;
 }
 
 .script-part {
-  background: #1c293a;
-  border: 1px solid #344357;
-  border-radius: 10px;
-  padding: 16px;
+  margin: 0;
 }
 
 .script-part h4 {
-  color: #65d6a4;
   font-size: 13px;
-  letter-spacing: 1px;
   margin-bottom: 7px;
 }
 
 .script-part p {
-  color: #ffffff;
-  overflow-wrap: anywhere;
+  color: white;
 }
 
 .accuracy-note {
@@ -171,6 +159,7 @@ input:focus {
   border-radius: 6px;
   padding: 13px;
   font-size: 13px;
+  margin-top: 14px;
 }
 
 .script-actions {
@@ -186,8 +175,23 @@ input:focus {
 
 .script-actions .secondary-btn {
   background: #263b50;
-  color: #ffffff;
+  color: white;
   border: 1px solid #496078;
+}
+
+.checker hr {
+  border: 0;
+  border-top: 1px solid #60766d;
+  margin: 25px 0;
+}
+
+.checker h3 {
+  color: #65d6a4;
+  margin-bottom: 8px;
+}
+
+.checker p {
+  color: #d4ded9;
 }
 
 footer {
@@ -203,7 +207,8 @@ footer {
   }
 
   .creator,
-  .welcome {
+  .welcome,
+  .checker {
     padding: 17px;
   }
 }
