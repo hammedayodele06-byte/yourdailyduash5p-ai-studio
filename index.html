@@ -9,7 +9,6 @@
   <title>YourDailyDuash5p AI Studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
   <header>
     <h1>☪ YourDailyDuash5p</h1>
@@ -25,64 +24,65 @@
 
     <section class="dashboard">
       <h2>Studio Dashboard</h2>
-
-      <div class="feature">
-        <h3>📝 Script Creator</h3>
-        <p>Generate structured Islamic Shorts scripts.</p>
-      </div>
-
-      <div class="feature">
-        <h3>📖 Quran & Hadith Checker</h3>
-        <p>Verify religious references before publishing.</p>
-      </div>
-
-      <div class="feature">
-        <h3>🎙️ AI Voice</h3>
-        <p>Prepare narration for your videos.</p>
-      </div>
-
-      <div class="feature">
-        <h3>🎬 Video Studio</h3>
-        <p>Prepare videos with subtitles and visuals.</p>
-      </div>
-
-      <div class="feature">
-        <h3>📺 YouTube Publisher</h3>
-        <p>Prepare and schedule your uploads.</p>
-      </div>
+      <div class="feature"><h3>📝 Script Creator</h3><p>Generate structured Islamic Shorts scripts.</p></div>
+      <div class="feature"><h3>📖 Quran & Hadith Checker</h3><p>Look up Quran verses and check Hadith references.</p></div>
+      <div class="feature"><h3>🎙️ AI Voice</h3><p>Prepare narration for your videos.</p></div>
+      <div class="feature"><h3>🎬 Video Studio</h3><p>Prepare videos with subtitles and visuals.</p></div>
+      <div class="feature"><h3>📺 YouTube Publisher</h3><p>Prepare and schedule your uploads.</p></div>
     </section>
 
     <section class="creator">
-      <h2>Create New Short</h2>
-
+      <h2>📝 Create New Short</h2>
       <label for="topic">Enter your video topic</label>
+      <input id="topic" type="text" placeholder="e.g. Dua for parents" autocomplete="off">
+      <button id="createBtn" type="button">Start Creating</button>
+      <p id="message" role="status" aria-live="polite">Your studio is ready. Enter a topic to begin.</p>
+      <div id="scriptOutput" aria-live="polite" hidden></div>
+    </section>
 
-      <input
-        id="topic"
-        type="text"
-        placeholder="e.g. Dua for parents"
-        autocomplete="off"
-      >
+    <section class="checker">
+      <h2>📖 Quran & Hadith Checker</h2>
+      <p>Search for a Quran verse by its surah and verse number.</p>
 
-      <button id="createBtn" type="button">
-        Start Creating
-      </button>
+      <label for="surahNumber">Surah number (1–114)</label>
+      <input id="surahNumber" type="number" min="1" max="114" placeholder="Example: 1">
 
-      <p id="message" role="status" aria-live="polite">
-        Your studio is ready. Enter a topic to begin.
+      <label for="verseNumber">Verse number</label>
+      <input id="verseNumber" type="number" min="1" placeholder="Example: 1">
+
+      <button id="quranBtn" type="button">Look Up Quran Verse</button>
+      <div id="quranResult" aria-live="polite"></div>
+
+      <hr>
+
+      <h3>Hadith Reference Check</h3>
+      <p>Search a Hadith collection using its reference number.</p>
+
+      <label for="hadithCollection">Collection</label>
+      <select id="hadithCollection">
+        <option value="eng-bukhari">Sahih al-Bukhari</option>
+        <option value="eng-muslim">Sahih Muslim</option>
+        <option value="eng-abudawud">Sunan Abi Dawud</option>
+        <option value="eng-tirmidhi">Jami at-Tirmidhi</option>
+        <option value="eng-nasai">Sunan an-Nasa'i</option>
+        <option value="eng-ibnmajah">Sunan Ibn Majah</option>
+      </select>
+
+      <label for="hadithNumber">Hadith number</label>
+      <input id="hadithNumber" type="number" min="1" placeholder="Example: 1">
+
+      <button id="hadithBtn" type="button">Look Up Hadith</button>
+      <div id="hadithResult" aria-live="polite"></div>
+
+      <p class="accuracy-note">
+        Important: A successful lookup confirms that a record was found in the selected collection. It does not independently authenticate every narration or guarantee that numbering is identical across editions. Always review the source before publishing.
       </p>
-
-      <div
-        id="scriptOutput"
-        aria-live="polite"
-        hidden
-      ></div>
     </section>
   </main>
 
   <footer>
     <p>Made with purpose ☪ YourDailyDuash5p</p>
-    <p>Remember to verify religious references before publishing.</p>
+    <p>Verify religious references before publishing.</p>
   </footer>
 
   <script src="app.js"></script>
