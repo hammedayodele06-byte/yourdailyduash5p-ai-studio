@@ -1,14 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
+  <meta name="description" content="YourDailyDuash5p Islamic Shorts production studio.">
   <title>YourDailyDuash5p AI Studio</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
+<body>
   <header>
     <h1>☪ YourDailyDuash5p</h1>
     <p>AI Islamic Shorts Studio</p>
@@ -17,7 +19,8 @@
   <main>
     <section class="welcome">
       <h2>Assalamu Alaikum 👋</h2>
-      <p>Your Islamic content production studio.</p>
+      <p>Welcome to your Islamic content production studio.</p>
+      <p>Create meaningful reminders and share goodness with the world.</p>
     </section>
 
     <section class="dashboard">
@@ -25,43 +28,61 @@
 
       <div class="feature">
         <h3>📝 Script Creator</h3>
-        <p>Create Islamic video scripts.</p>
+        <p>Generate structured Islamic Shorts scripts.</p>
       </div>
 
       <div class="feature">
         <h3>📖 Quran & Hadith Checker</h3>
-        <p>Check references before publishing.</p>
+        <p>Verify religious references before publishing.</p>
       </div>
 
       <div class="feature">
         <h3>🎙️ AI Voice</h3>
-        <p>Prepare male voice narration.</p>
+        <p>Prepare narration for your videos.</p>
       </div>
 
       <div class="feature">
         <h3>🎬 Video Studio</h3>
-        <p>Create videos with subtitles.</p>
+        <p>Prepare videos with subtitles and visuals.</p>
       </div>
 
       <div class="feature">
         <h3>📺 YouTube Publisher</h3>
-        <p>Prepare and schedule uploads.</p>
+        <p>Prepare and schedule your uploads.</p>
       </div>
     </section>
 
     <section class="creator">
       <h2>Create New Short</h2>
-      <label for="topic">Enter your video topic</label>
-      <input id="topic" type="text"
-        placeholder="e.g. Dua for protection">
 
-      <button id="createBtn">Start Creating</button>
-      <p id="message">Your studio is ready for setup.</p>
+      <label for="topic">Enter your video topic</label>
+
+      <input
+        id="topic"
+        type="text"
+        placeholder="e.g. Dua for parents"
+        autocomplete="off"
+      >
+
+      <button id="createBtn" type="button">
+        Start Creating
+      </button>
+
+      <p id="message" role="status" aria-live="polite">
+        Your studio is ready. Enter a topic to begin.
+      </p>
+
+      <div
+        id="scriptOutput"
+        aria-live="polite"
+        hidden
+      ></div>
     </section>
   </main>
 
   <footer>
     <p>Made with purpose ☪ YourDailyDuash5p</p>
+    <p>Remember to verify religious references before publishing.</p>
   </footer>
 
   <script src="app.js"></script>
