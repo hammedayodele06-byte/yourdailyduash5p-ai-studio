@@ -479,3 +479,145 @@ hadithBtn.addEventListener("click", async function () {
     hadithBtn.textContent = "Retrieve Hadith";
   }
 });
+// YOURDAILYDUASH5P VOICE STUDIO
+
+const voiceText = document.getElementById("voiceText");
+const voiceSelect = document.getElementById("voiceSelect");
+const voiceRate = document.getElementById("voiceRate");
+const voicePitch = document.getElementById("voicePitch");
+const voiceStatus = document.getElementById("voiceStatus");
+
+let availableVoices = [];
+
+function loadStudioVoices() {
+  if (!("speechSynthesis" in window)) {
+    voiceSelect.innerHTML = '<option value="">Voice unavailable</option>';
+    voiceStatus.textContent = "Your browser does not support voice narration.";
+    return;
+  }
+
+  availableVoices = speechSynthesis.getVoices();
+
+  voiceSelect.replaceChildren();
+
+  if (!availableVoices.length) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Waiting for phone voices...";
+    voiceSelect.appendChild(option);
+    return;
+  }
+
+  const englishVoices = availableVoices.filter(voice =>
+    voice.lang.toLowerCase().startsWith("en")
+  );
+
+  const voicesToShow = englishVoices.length
+    ? englishVoices
+    : availableVoices;
+
+  voicesToShow.forEach(voice => {
+    const option = document.createElement("option");
+    option.value = voice.name;
+    option.textContent = `${voice.name} (${voice.lang})`;
+    voiceSelect.appendChild(option);
+  });
+
+  voiceStatus.textContent =
+    "Voices loaded. Choose one and test your narration.";
+}
+
+if ("speechSynthesis" in window) {
+  loadStudioVoices();
+  speechSynthesis.onvoiceschanged = loadStudioVoices;
+}
+
+document.getElementById("voiceRate").addEventListener("input", function () {
+  document.getElementById("rateValue").textContent = this.value;
+});
+
+document.getElementById("voicePitch").addEventListener("input", function () {
+  document.getElementById("pitchValue").textContent = this.value;
+});
+
+// Automatically place a newly created script in the Voice Studio.
+createBtn.addEventListener("click", function () {
+  if (!latestScript) return;
+
+  voiceText.value = [
+    latestScript.hook,
+    latestScript.reminder,
+    latestScript.dua,
+    latestScript.ending
+  ].join("\n\n");
+});
+
+function startStudioNarration() {
+  if (!("speechSynthesis" in window)) {
+    voiceStatus.textContent = "Voice narration is not supported.";
+    return;
+  }
+
+  const text = voiceText.value.trim();
+
+  if (!text) {
+    voiceStatus.textContent = "Enter narration text first.";
+    voiceText.focus();
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const narration = new SpeechSynthesisUtterance(text);
+
+  const selectedVoice = availableVoices.find(
+    voice => voice.name === voiceSelect.value
+  );
+
+  if (selectedVoice) {
+    narration.voice = selectedVoice;
+  }
+
+  narration.rate = Number(voiceRate.value);
+  narration.pitch = Number(voicePitch.value);
+
+  narration.onstart = function () {
+    voiceStatus.textContent = "Narration is playing.";
+  };
+
+  narration.onend = function () {
+    voiceStatus.textContent = "Narration finished.";
+  };
+
+  narration.onerror = function (event) {
+    if (event.error !== "canceled" && event.error !== "interrupted") {
+      voiceStatus.textContent = "Could not play this voice. Try another voice.";
+    }
+  };
+
+  speechSynthesis.speak(narration);
+}
+
+document.getElementById("voicePlay").addEventListener(
+  "click",
+  startStudioNarration
+);
+
+document.getElementById("voicePause").addEventListener("click", function () {
+  if (speechSynthesis.speaking && !speechSynthesis.paused) {
+    speechSynthesis.pause();
+    voiceStatus.textContent = "Narration paused.";
+  }
+});
+
+document.getElementById("voiceResume").addEventListener("click", function () {
+  if (speechSynthesis.paused) {
+    speechSynthesis.resume();
+    voiceStatus.textContent = "Narration resumed.";
+  }
+});
+
+document.getElementById("voiceStop").addEventListener("click", function () {
+  speechSynthesis.cancel();
+  voiceStatus.textContent = "Narration stopped.";
+});
