@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,11 +23,26 @@
 
     <section class="dashboard">
       <h2>Studio Dashboard</h2>
-      <div class="feature"><h3>📝 Script Creator</h3><p>Generate structured Islamic Shorts scripts.</p></div>
-      <div class="feature"><h3>📖 Quran & Hadith Checker</h3><p>Look up Quran verses and check Hadith references.</p></div>
-      <div class="feature"><h3>🎙️ AI Voice</h3><p>Prepare narration for your videos.</p></div>
-      <div class="feature"><h3>🎬 Video Studio</h3><p>Prepare videos with subtitles and visuals.</p></div>
-      <div class="feature"><h3>📺 YouTube Publisher</h3><p>Prepare and schedule your uploads.</p></div>
+      <div class="feature">
+        <h3>📝 Script Creator</h3>
+        <p>Generate structured Islamic Shorts scripts.</p>
+      </div>
+      <div class="feature">
+        <h3>📖 Quran & Hadith Checker</h3>
+        <p>Look up Quran verses and Hadith references.</p>
+      </div>
+      <div class="feature">
+        <h3>🎙️ AI Voice</h3>
+        <p>Prepare narration for your videos.</p>
+      </div>
+      <div class="feature">
+        <h3>🎬 Video Studio</h3>
+        <p>Prepare videos with subtitles and visuals.</p>
+      </div>
+      <div class="feature">
+        <h3>📺 YouTube Publisher</h3>
+        <p>Prepare and schedule your uploads.</p>
+      </div>
     </section>
 
     <section class="creator">
@@ -42,6 +56,8 @@
 
     <section class="checker">
       <h2>📖 Quran & Hadith Checker</h2>
+
+      <h3>Quran Verse Lookup</h3>
       <p>Search for a Quran verse by its surah and verse number.</p>
 
       <label for="surahNumber">Surah number (1–114)</label>
@@ -55,10 +71,10 @@
 
       <hr>
 
-      <h3>Hadith Reference Check</h3>
-      <p>Search a Hadith collection using its reference number.</p>
+      <h3>📚 Hadith Lookup</h3>
+      <p>Retrieve Hadith text directly inside your studio.</p>
 
-      <label for="hadithCollection">Collection</label>
+      <label for="hadithCollection">Hadith collection</label>
       <select id="hadithCollection">
         <option value="eng-bukhari">Sahih al-Bukhari</option>
         <option value="eng-muslim">Sahih Muslim</option>
@@ -71,11 +87,16 @@
       <label for="hadithNumber">Hadith number</label>
       <input id="hadithNumber" type="number" min="1" placeholder="Example: 1">
 
-      <button id="hadithBtn" type="button">Look Up Hadith</button>
+      <button id="hadithBtn" type="button">Retrieve Hadith</button>
+
+      <p id="hadithStatus" role="status" aria-live="polite"></p>
       <div id="hadithResult" aria-live="polite"></div>
 
       <p class="accuracy-note">
-        Important: A successful lookup confirms that a record was found in the selected collection. It does not independently authenticate every narration or guarantee that numbering is identical across editions. Always review the source before publishing.
+        Important: This lookup retrieves records from a third-party Hadith dataset.
+        Numbering and grading can differ between editions. A missing grade does
+        not establish authenticity. Always verify the narration and its grading
+        before publishing.
       </p>
     </section>
   </main>
@@ -85,6 +106,6 @@
     <p>Verify religious references before publishing.</p>
   </footer>
 
-<script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
