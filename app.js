@@ -621,3 +621,153 @@ document.getElementById("voiceStop").addEventListener("click", function () {
   speechSynthesis.cancel();
   voiceStatus.textContent = "Narration stopped.";
 });
+
+// YOURDAILYDUASH5P VIDEO CREATOR
+
+const videoCanvas = document.getElementById("videoCanvas");
+const videoStatus = document.getElementById("videoStatus");
+const videoCreateBtn = document.getElementById("videoCreateBtn");
+const videoDownload = document.getElementById("videoDownload");
+
+let renderedVideoUrl = null;
+
+function drawVideoFrame(ctx, heading, body, sceneIndex) {
+  const width = 1080;
+  const height = 1920;
+
+  const gradient = ctx.createLinearGradient(0, 0, width, height);
+  gradient.addColorStop(0, "#071b18");
+  gradient.addColorStop(1, "#15352e");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = "rgba(229,199,107,0.15)";
+  ctx.beginPath();
+  ctx.arc(850, 300, 180 + sceneIndex * 20, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.textAlign = "center";
+
+  ctx.fillStyle = "#e5c76b";
+  ctx.font = "bold 55px Arial";
+  ctx.fillText("YOUR DAILY DUAS", 540, 180);
+
+  ctx.fillStyle = "#65d6a4";
+  ctx.font = "bold 65px Arial";
+  ctx.fillText(heading, 540, 600);
+
+  ctx.fillStyle = "white";
+  ctx.font = "48px Arial";
+
+  const words = body.split(/\s+/);
+  const lines = [];
+  let line = "";
+
+  for (const word of words) {
+    const test = line ? line + " " + word : word;
+
+    if (ctx.measureText(test).width > 850 && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  }
+
+  if (line) lines.push(line);
+
+  const visibleLines = lines.slice(0, 8);
+  const startY = 850 - visibleLines.length * 35;
+
+  visibleLines.forEach((text, index) => {
+    ctx.fillText(text, 540, startY + index * 75);
+  });
+
+  ctx.fillStyle = "#e5c76b";
+  ctx.font = "38px Arial";
+  ctx.fillText("May Allah grant us goodness. Ameen.", 540, 1650);
+
+  ctx.fillStyle = "white";
+  ctx.font = "32px Arial";
+  ctx.fillText("YourDailyDuash5p", 540, 1800);
+}
+
+videoCreateBtn.addEventListener("click", function () {
+  if (!latestScript) {
+    videoStatus.textContent = "Create a script first.";
+    return;
+  }
+
+  if (!window.MediaRecorder || !videoCanvas.captureStream) {
+    videoStatus.textContent = "Video export is not supported in this browser. Try Chrome.";
+    return;
+  }
+
+  videoCreateBtn.disabled = true;
+  videoDownload.hidden = true;
+  videoStatus.textContent = "Creating your video. Keep this page open.";
+
+  const ctx = videoCanvas.getContext("2d");
+  videoCanvas.width = 1080;
+  videoCanvas.height = 1920;
+
+  const scenes = [
+    ["A REMINDER", latestScript.hook],
+    ["REMEMBER", latestScript.reminder],
+    ["MAKE THIS DUA", latestScript.dua],
+    ["SHARE THE GOODNESS", latestScript.ending]
+  ];
+
+  const stream = videoCanvas.captureStream(30);
+
+  const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+    ? "video/webm;codecs=vp9"
+    : "video/webm";
+
+  const recorder = new MediaRecorder(stream, { mimeType });
+  const chunks = [];
+
+  recorder.ondataavailable = event => {
+    if (event.data.size) chunks.push(event.data);
+  };
+
+  recorder.onstop = function () {
+    stream.getTracks().forEach(track => track.stop());
+
+    if (renderedVideoUrl) {
+      URL.revokeObjectURL(renderedVideoUrl);
+    }
+
+    const blob = new Blob(chunks, { type: "video/webm" });
+    renderedVideoUrl = URL.createObjectURL(blob);
+
+    videoDownload.href = renderedVideoUrl;
+    videoDownload.download = "yourdailyduash5p-short.webm";
+    videoDownload.hidden = false;
+
+    videoStatus.textContent = "Your video is ready. Download it below.";
+    videoCreateBtn.disabled = false;
+  };
+
+  recorder.start();
+
+  let scene = 0;
+
+  drawVideoFrame(ctx, scenes[0][0], scenes[0][1], 0);
+
+  const timer = setInterval(function () {
+    scene++;
+
+    if (scene >= scenes.length) {
+      clearInterval(timer);
+      recorder.stop();
+      return;
+    }
+
+    drawVideoFrame(ctx, scenes[scene][0], scenes[scene][1], scene);
+
+    videoStatus.textContent =
+      "Rendering scene " + (scene + 1) + " of 4...";
+  }, 4500);
+});
